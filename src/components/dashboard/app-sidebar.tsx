@@ -1,20 +1,16 @@
 
 "use client";
 
-import { LayoutDashboard, Zap, Type, Hash, History, LogOut } from "lucide-react";
+import { LayoutDashboard, Zap, Type, Hash, History } from "lucide-react";
 import { 
   Sidebar, 
   SidebarContent, 
   SidebarHeader, 
-  SidebarFooter, 
   SidebarMenu, 
   SidebarMenuItem, 
-  SidebarMenuButton,
-  useSidebar 
+  SidebarMenuButton 
 } from "@/components/ui/sidebar";
-import { auth } from "@/lib/firebase";
-import { signOut } from "firebase/auth";
-import { useRouter, usePathname } from "next/navigation";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 
 const navItems = [
@@ -26,13 +22,7 @@ const navItems = [
 ];
 
 export function AppSidebar() {
-  const router = useRouter();
   const pathname = usePathname();
-
-  const handleLogout = async () => {
-    await signOut(auth);
-    router.push("/login");
-  };
 
   return (
     <Sidebar collapsible="icon" className="border-r border-border/50">
@@ -64,16 +54,6 @@ export function AppSidebar() {
           ))}
         </SidebarMenu>
       </SidebarContent>
-      <SidebarFooter className="p-4 border-t border-border/50">
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton onClick={handleLogout} tooltip="Logout" className="text-muted-foreground hover:text-destructive transition-colors">
-              <LogOut className="h-5 w-5" />
-              <span>Logout</span>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        </SidebarMenu>
-      </SidebarFooter>
     </Sidebar>
   );
 }

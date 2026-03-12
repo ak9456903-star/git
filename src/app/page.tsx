@@ -1,19 +1,11 @@
 
 "use client";
 
-import { useEffect } from "react";
-import { useRouter } from "next/navigation";
-import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
 import { Sparkles, Zap, Hash, Type } from "lucide-react";
 import Link from "next/link";
 
 export default function Home() {
-  const { user, loading } = useAuth();
-  const router = useRouter();
-
-  if (loading) return null;
-
   return (
     <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center space-y-12 bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-primary/20 via-background to-background">
       <div className="space-y-4 max-w-2xl animate-in fade-in slide-in-from-bottom-4 duration-1000">
@@ -30,20 +22,9 @@ export default function Home() {
       </div>
 
       <div className="flex flex-col sm:flex-row gap-4 animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-200">
-        {user ? (
-          <Button asChild size="lg" className="px-8 font-semibold rounded-full glow-purple">
-            <Link href="/dashboard">Go to Dashboard</Link>
-          </Button>
-        ) : (
-          <>
-            <Button asChild size="lg" className="px-8 font-semibold rounded-full glow-purple">
-              <Link href="/signup">Get Started for Free</Link>
-            </Button>
-            <Button asChild variant="outline" size="lg" className="px-8 font-semibold rounded-full border-primary/20">
-              <Link href="/login">Login</Link>
-            </Button>
-          </>
-        )}
+        <Button asChild size="lg" className="px-12 h-14 text-lg font-semibold rounded-full glow-purple">
+          <Link href="/dashboard">Start Creating Now</Link>
+        </Button>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8 w-full max-w-5xl mt-12 animate-in fade-in slide-in-from-bottom-12 duration-1000 delay-300">
