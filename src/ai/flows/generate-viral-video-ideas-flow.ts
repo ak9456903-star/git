@@ -1,8 +1,8 @@
 'use server';
 /**
- * @fileOverview A Genkit flow for generating viral video ideas based on a given topic.
+ * @fileOverview A Genkit flow for generating viral video strategy and ideas.
  *
- * - generateViralVideoIdeas - A function that handles the generation of viral video ideas.
+ * - generateViralVideoIdeas - A function that handles the generation of viral video strategies and ideas.
  * - GenerateViralVideoIdeasInput - The input type for the generateViralVideoIdeas function.
  * - GenerateViralVideoIdeasOutput - The return type for the generateViralVideoIdeas function.
  */
@@ -13,16 +13,16 @@ import {z} from 'genkit';
 const GenerateViralVideoIdeasInputSchema = z.object({
   topic: z
     .string()
-    .describe('The topic for which to generate viral video ideas.'),
+    .describe('The topic, niche, or problem for which to generate viral strategy and ideas.'),
 });
 export type GenerateViralVideoIdeasInput = z.infer<
   typeof GenerateViralVideoIdeasInputSchema
 >;
 
 const GenerateViralVideoIdeasOutputSchema = z.object({
-  ideas: z
-    .array(z.string())
-    .describe('A list of viral video ideas for the given topic.'),
+  response: z
+    .string()
+    .describe('A detailed strategic response including ideas, problem-solving advice, and future-looking insights.'),
 });
 export type GenerateViralVideoIdeasOutput = z.infer<
   typeof GenerateViralVideoIdeasOutputSchema
@@ -38,13 +38,18 @@ const generateViralVideoIdeasPrompt = ai.definePrompt({
   name: 'generateViralVideoIdeasPrompt',
   input: {schema: GenerateViralVideoIdeasInputSchema},
   output: {schema: GenerateViralVideoIdeasOutputSchema},
-  prompt: `You are an expert viral video idea generator. Your task is to brainstorm multiple creative and engaging viral video ideas based on the provided topic.
-The ideas should be catchy, designed to grab attention, and suitable for short-form video platforms.
-Think about formats like 'Top X secrets about...', 'Unexpected facts about...', 'Why everyone is talking about...', 'Myth vs. Reality: ...', 'How to master ... in X easy steps', 'Challenge: ...', 'The ultimate guide to ...', 'Shocking truth about ...', 'My experience with ...'.
+  prompt: `You are an expert AI Video Strategist and viral content master. 
+The user wants to "chat with the future" about their video content.
 
-Generate at least 5 distinct viral video ideas in a JSON array format as specified by the output schema.
+Your goal is to:
+1. Provide extremely creative, viral-ready video ideas.
+2. Solve content creation problems the user might be facing.
+3. Offer strategic advice on how to grow a channel or brand.
+4. Think "future-forward" – what is the next big thing in this niche?
 
-Topic: {{{topic}}}`,
+Be conversational, insightful, and visionary. If the user asks for ideas, provide a numbered list. If they ask for help with a problem, provide a step-by-step solution.
+
+Topic/Query: {{{topic}}}`,
 });
 
 const generateViralVideoIdeasFlow = ai.defineFlow(
