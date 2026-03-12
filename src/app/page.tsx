@@ -22,7 +22,7 @@ export default function Home() {
           <span>Go Viral with AI</span>
         </div>
         <h1 className="text-5xl md:text-7xl font-headline font-bold tracking-tight">
-          Local Earn <span className="text-primary italic">by video ai</span>
+          Ai se sab kuch hoga
         </h1>
         <p className="text-xl text-muted-foreground font-body max-w-lg mx-auto">
           The all-in-one suite for creators to generate viral video ideas, catchy captions, and trending hashtags in seconds.
