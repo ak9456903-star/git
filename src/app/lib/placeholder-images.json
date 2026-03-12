@@ -1,0 +1,17 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "hero-bg",
+      "description": "Abstract futuristic purple digital background",
+      "imageUrl": "https://picsum.photos/seed/viral-bg/1200/800",
+      "imageHint": "futuristic purple"
+    },
+    {
+      "id": "idea-card",
+      "description": "Viral video content creation concept",
+      "imageUrl": "https://picsum.photos/seed/ideas/400/300",
+      "imageHint": "content creation"
+    }
+  ]
+}
