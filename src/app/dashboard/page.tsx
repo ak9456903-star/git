@@ -2,7 +2,7 @@
 "use client";
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Zap, Type, Hash, ArrowRight, Video } from "lucide-react";
+import { Zap, Type, Hash, ArrowRight, Video, ImageIcon, Bot } from "lucide-react";
 import Link from "next/link";
 import { useAuth } from "@/hooks/use-auth";
 
@@ -18,6 +18,20 @@ export default function DashboardPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <QuickToolCard 
+          href="/dashboard/ideas"
+          icon={<Bot className="h-6 w-6" />}
+          title="SmartAI Chat"
+          description="Your all-in-one viral strategist."
+          color="primary"
+        />
+        <QuickToolCard 
+          href="/dashboard/image-gen"
+          icon={<ImageIcon className="h-6 w-6" />}
+          title="AI Image Gen"
+          description="Create visuals for your posts."
+          color="accent"
+        />
+        <QuickToolCard 
           href="/dashboard/video-gen"
           icon={<Video className="h-6 w-6" />}
           title="Video Gen"
@@ -25,24 +39,10 @@ export default function DashboardPage() {
           color="primary"
         />
         <QuickToolCard 
-          href="/dashboard/ideas"
-          icon={<Zap className="h-6 w-6" />}
-          title="Viral Ideas"
-          description="Brainstorm trending concepts."
-          color="accent"
-        />
-        <QuickToolCard 
           href="/dashboard/captions"
           icon={<Type className="h-6 w-6" />}
           title="Captions"
           description="Generate catchy text hooks."
-          color="primary"
-        />
-        <QuickToolCard 
-          href="/dashboard/hashtags"
-          icon={<Hash className="h-6 w-6" />}
-          title="Hashtags"
-          description="Find tags for reach."
           color="accent"
         />
       </div>
@@ -51,7 +51,7 @@ export default function DashboardPage() {
         <CardHeader>
           <CardTitle className="font-headline">Pro Tip</CardTitle>
           <CardDescription className="font-body text-foreground/80">
-            Start with the **Video Gen** to create a stunning visual, then use the **Captions** tool to write a scroll-stopping hook. Combine with 15-20 hashtags for maximum virality!
+            Use the **SmartAI Chat** to brainstorm a strategy, then use **Image Gen** and **Video Gen** to create visuals. Finally, polish it with **Captions** for the perfect post!
           </CardDescription>
         </CardHeader>
       </Card>

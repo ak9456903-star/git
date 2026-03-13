@@ -1,7 +1,7 @@
 
 "use client";
 
-import { LayoutDashboard, Zap, Type, Hash, History, Video } from "lucide-react";
+import { LayoutDashboard, Zap, Type, Hash, History, Video, ImageIcon, Bot } from "lucide-react";
 import { 
   Sidebar, 
   SidebarContent, 
@@ -15,8 +15,9 @@ import Link from "next/link";
 
 const navItems = [
   { icon: LayoutDashboard, label: "Overview", href: "/dashboard" },
+  { icon: Bot, label: "SmartAI Chat", href: "/dashboard/ideas" },
   { icon: Video, label: "AI Video Gen", href: "/dashboard/video-gen" },
-  { icon: Zap, label: "Viral Ideas", href: "/dashboard/ideas" },
+  { icon: ImageIcon, label: "AI Image Gen", href: "/dashboard/image-gen" },
   { icon: Type, label: "Captions", href: "/dashboard/captions" },
   { icon: Hash, label: "Hashtags", href: "/dashboard/hashtags" },
   { icon: History, label: "History", href: "/dashboard/history" },

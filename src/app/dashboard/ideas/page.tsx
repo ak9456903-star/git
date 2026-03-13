@@ -8,7 +8,7 @@ import { saveToHistory } from "@/lib/history-service";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
-import { Zap, Loader2, Send, Sparkles, User, Bot } from "lucide-react";
+import { Zap, Loader2, Send, Sparkles, User, Bot, Mic, MicOff } from "lucide-react";
 import { CopyButton } from "@/components/copy-button";
 import { useToast } from "@/hooks/use-toast";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -24,10 +24,52 @@ export default function IdeasPage() {
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<Message[]>([]);
   const [loading, setLoading] = useState(false);
+  const [isListening, setIsListening] = useState(false);
   const { toast } = useToast();
   const scrollRef = useRef<HTMLDivElement>(null);
+  const recognitionRef = useRef<any>(null);
 
-  // Auto-scroll to bottom when messages change
+  useEffect(() => {
+    if (typeof window !== 'undefined' && ('WebkitSpeechRecognition' in window || 'speechRecognition' in window)) {
+      const SpeechRecognition = (window as any).WebkitSpeechRecognition || (window as any).speechRecognition;
+      recognitionRef.current = new SpeechRecognition();
+      recognitionRef.current.continuous = false;
+      recognitionRef.current.interimResults = false;
+
+      recognitionRef.current.onresult = (event: any) => {
+        const transcript = event.results[0][0].transcript;
+        setInput(transcript);
+        setIsListening(false);
+      };
+
+      recognitionRef.current.onerror = () => {
+        setIsListening(false);
+        toast({
+          variant: "destructive",
+          title: "Voice Error",
+          description: "Could not recognize speech. Please try again.",
+        });
+      };
+    }
+  }, [toast]);
+
+  const toggleListening = () => {
+    if (isListening) {
+      recognitionRef.current?.stop();
+      setIsListening(false);
+    } else {
+      if (!recognitionRef.current) {
+        toast({
+          variant: "destructive",
+          description: "Speech recognition is not supported in this browser.",
+        });
+        return;
+      }
+      recognitionRef.current.start();
+      setIsListening(true);
+    }
+  };
+
   useEffect(() => {
     if (scrollRef.current) {
       const scrollContainer = scrollRef.current.querySelector('[data-radix-scroll-area-viewport]');
@@ -66,17 +108,15 @@ export default function IdeasPage() {
 
   return (
     <div className="flex flex-col h-[calc(100vh-8rem)] max-w-4xl mx-auto space-y-4">
-      {/* Header */}
       <div className="flex items-center justify-between px-2">
         <div className="flex items-center gap-2">
           <div className="p-2 rounded-xl bg-primary/10 border border-primary/20">
             <Sparkles className="h-5 w-5 text-primary" />
           </div>
-          <h1 className="text-xl font-headline font-bold">Gemini Strategist</h1>
+          <h1 className="text-xl font-headline font-bold">SmartAI Assistant</h1>
         </div>
       </div>
 
-      {/* Chat History Area */}
       <Card className="flex-1 bg-card/30 border-border/50 backdrop-blur-sm overflow-hidden flex flex-col">
         <ScrollArea ref={scrollRef} className="flex-1 p-4 md:p-6">
           {messages.length === 0 ? (
@@ -86,14 +126,14 @@ export default function IdeasPage() {
                 <Bot className="h-16 w-16 text-primary relative z-10" />
               </div>
               <div className="space-y-2 max-w-sm relative z-10">
-                <h2 className="text-2xl font-headline font-bold">Chat with the Future</h2>
+                <h2 className="text-2xl font-headline font-bold">SmartAI Chat</h2>
                 <p className="text-muted-foreground font-body">
-                  Pura ui gemni jaise hona chaiya. Ask me for viral ideas, growth strategies, or solve your content problems.
+                  Ask me anything about your creative journey, viral strategies, or use your voice to command me.
                 </p>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-md pt-4">
-                <QuickPromptCard text="Viral hook ideas for tech" onClick={() => setInput("Viral hook ideas for tech")} />
-                <QuickPromptCard text="How to grow on Reels?" onClick={() => setInput("How to grow on Reels?")} />
+                <QuickPromptCard text="Help me fix my engagement" onClick={() => setInput("Help me fix my engagement")} />
+                <QuickPromptCard text="Plan a 30-day content calendar" onClick={() => setInput("Plan a 30-day content calendar")} />
               </div>
             </div>
           ) : (
@@ -138,27 +178,40 @@ export default function IdeasPage() {
           )}
         </ScrollArea>
 
-        {/* Input Bar */}
         <div className="p-4 border-t border-border/50 bg-background/50">
-          <form onSubmit={handleGenerate} className="relative max-w-3xl mx-auto">
-            <Input 
-              placeholder="Ask Gemini anything..." 
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              className="h-14 pr-16 pl-6 rounded-full bg-card border-border/50 focus-visible:ring-primary/50 text-base shadow-lg"
-              disabled={loading}
-            />
+          <form onSubmit={handleGenerate} className="relative max-w-3xl mx-auto flex gap-2">
+            <div className="relative flex-1">
+              <Input 
+                placeholder={isListening ? "Listening..." : "Ask your assistant..."}
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                className="h-14 pr-12 pl-6 rounded-full bg-card border-border/50 focus-visible:ring-primary/50 text-base shadow-lg"
+                disabled={loading}
+              />
+              <Button 
+                type="button"
+                onClick={toggleListening}
+                variant="ghost"
+                size="icon"
+                className={cn(
+                  "absolute right-2 top-2 h-10 w-10 rounded-full",
+                  isListening ? "text-red-500 bg-red-500/10 animate-pulse" : "text-muted-foreground"
+                )}
+              >
+                {isListening ? <MicOff className="h-5 w-5" /> : <Mic className="h-5 w-5" />}
+              </Button>
+            </div>
             <Button 
               type="submit" 
               size="icon"
               disabled={loading || !input.trim()}
-              className="absolute right-2 top-2 h-10 w-10 rounded-full bg-primary hover:bg-primary/90 glow-purple"
+              className="h-14 w-14 rounded-full bg-primary hover:bg-primary/90 glow-purple shrink-0"
             >
-              {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : <Send className="h-5 w-5" />}
+              {loading ? <Loader2 className="h-6 w-6 animate-spin" /> : <Send className="h-6 w-6" />}
             </Button>
           </form>
           <p className="text-[10px] text-center text-muted-foreground mt-2 font-body">
-            Gemini may provide inaccurate info, so double-check responses.
+            SmartAI Assistant powered by Google Gemini.
           </p>
         </div>
       </Card>

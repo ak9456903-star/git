@@ -2,7 +2,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { Sparkles, Zap, Hash, Type } from "lucide-react";
+import { Sparkles, Zap, Bot, Type } from "lucide-react";
 import Link from "next/link";
 
 export default function Home() {
@@ -39,9 +39,9 @@ export default function Home() {
           description="Engage your audience with captions that convert viewers into followers."
         />
         <FeatureCard 
-          icon={<Hash className="h-6 w-6 text-primary" />} 
-          title="Smart Hashtags" 
-          description="Maximize reach with trending and topic-specific hashtag suggestions."
+          icon={<Bot className="h-6 w-6 text-primary" />} 
+          title="SmartAI Assistant" 
+          description="Your all-in-one companion for chat, voice commands, and creative content generation."
         />
       </div>
     </div>
