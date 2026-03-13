@@ -10,7 +10,7 @@ import {
   Timestamp 
 } from "firebase/firestore";
 
-export type GenerationType = 'idea' | 'caption' | 'hashtag';
+export type GenerationType = 'idea' | 'caption' | 'hashtag' | 'video';
 
 export interface HistoryItem {
   id?: string;

@@ -1,7 +1,7 @@
 
 "use client";
 
-import { LayoutDashboard, Zap, Type, Hash, History } from "lucide-react";
+import { LayoutDashboard, Zap, Type, Hash, History, Video } from "lucide-react";
 import { 
   Sidebar, 
   SidebarContent, 
@@ -15,6 +15,7 @@ import Link from "next/link";
 
 const navItems = [
   { icon: LayoutDashboard, label: "Overview", href: "/dashboard" },
+  { icon: Video, label: "AI Video Gen", href: "/dashboard/video-gen" },
   { icon: Zap, label: "Viral Ideas", href: "/dashboard/ideas" },
   { icon: Type, label: "Captions", href: "/dashboard/captions" },
   { icon: Hash, label: "Hashtags", href: "/dashboard/hashtags" },
