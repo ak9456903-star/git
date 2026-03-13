@@ -4,8 +4,8 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'Local Earn by Video AI',
-  description: 'AI-powered viral video tools for content creators.',
+  title: 'SmartAI Assistant',
+  description: 'Your advanced AI-powered assistant for chat, images, and creativity.',
 };
 
 export default function RootLayout({

@@ -1,7 +1,7 @@
 
 "use client";
 
-import { LayoutDashboard, Zap, Type, Hash, History, Video, ImageIcon, Bot } from "lucide-react";
+import { LayoutDashboard, Zap, ImageIcon, Bot, History, Settings, MessageSquare } from "lucide-react";
 import { 
   Sidebar, 
   SidebarContent, 
@@ -15,12 +15,10 @@ import Link from "next/link";
 
 const navItems = [
   { icon: LayoutDashboard, label: "Overview", href: "/dashboard" },
-  { icon: Bot, label: "SmartAI Chat", href: "/dashboard/ideas" },
-  { icon: Video, label: "AI Video Gen", href: "/dashboard/video-gen" },
-  { icon: ImageIcon, label: "AI Image Gen", href: "/dashboard/image-gen" },
-  { icon: Type, label: "Captions", href: "/dashboard/captions" },
-  { icon: Hash, label: "Hashtags", href: "/dashboard/hashtags" },
-  { icon: History, label: "History", href: "/dashboard/history" },
+  { icon: MessageSquare, label: "Main Chat", href: "/dashboard/ideas" },
+  { icon: ImageIcon, label: "Image Generator", href: "/dashboard/image-gen" },
+  { icon: History, label: "Chat History", href: "/dashboard/history" },
+  { icon: Settings, label: "Settings", href: "/dashboard/settings" },
 ];
 
 export function AppSidebar() {
@@ -34,7 +32,7 @@ export function AppSidebar() {
             <Zap className="h-5 w-5 text-white" />
           </div>
           <span className="font-headline font-bold text-lg tracking-tight group-data-[collapsible=icon]:hidden">
-            Local Earn
+            SmartAI
           </span>
         </Link>
       </SidebarHeader>
